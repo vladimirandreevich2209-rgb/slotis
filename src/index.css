@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Urbanist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root, html.theme-deepspace {
+  --bg-color: #050505;
+  --bg-glow-1: rgba(139, 92, 246, 0.12);
+  --bg-glow-2: rgba(6, 182, 212, 0.12);
+  --theme-gradient-start: #7c3aed; /* violet-600 */
+  --theme-gradient-mid: #db2777;    /* pink-600 */
+  --theme-gradient-end: #0891b2;    /* cyan-600 */
+  --theme-text-badge: #c084fc;      /* violet-400 */
+  --theme-badge-bg: rgba(139, 92, 246, 0.1);
+  --theme-badge-border: rgba(139, 92, 246, 0.2);
+  --theme-pulse-start: rgba(139, 92, 246, 0.45);
+  --theme-pulse-end: rgba(6, 182, 212, 0.25);
+  --theme-glow-purple: rgba(139, 92, 246, 0.4);
+  --theme-glow-cyan: rgba(6, 182, 212, 0.4);
+  --theme-glow-radial-opacity: 0.1;
+  --theme-glow-dot-opacity: 0.05;
+}
+
+html.theme-midnight {
+  --bg-color: #030712; /* elegant slate dark blue */
+  --bg-glow-1: rgba(37, 99, 235, 0.16); /* blue-600 */
+  --bg-glow-2: rgba(20, 184, 166, 0.16); /* teal-600 */
+  --theme-gradient-start: #2563eb; /* blue-600 */
+  --theme-gradient-mid: #4f46e5;    /* indigo-600 */
+  --theme-gradient-end: #0d9488;    /* teal-600 */
+  --theme-text-badge: #60a5fa;      /* blue-400 */
+  --theme-badge-bg: rgba(37, 99, 235, 0.1);
+  --theme-badge-border: rgba(37, 99, 235, 0.25);
+  --theme-pulse-start: rgba(37, 99, 235, 0.55);
+  --theme-pulse-end: rgba(20, 184, 166, 0.3);
+  --theme-glow-purple: rgba(37, 99, 235, 0.45);
+  --theme-glow-cyan: rgba(20, 184, 166, 0.45);
+  --theme-glow-radial-opacity: 0.15;
+  --theme-glow-dot-opacity: 0.07;
+}
+
+/* Theme helper utility classes */
+.theme-gradient-bg {
+  background: linear-gradient(135deg, var(--theme-gradient-start), var(--theme-gradient-mid), var(--theme-gradient-end));
+}
+
+.theme-gradient-text {
+  background: linear-gradient(135deg, var(--theme-gradient-start), var(--theme-gradient-mid), var(--theme-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.theme-gradient-to-r {
+  background-image: linear-gradient(to right, var(--theme-gradient-start), var(--theme-gradient-mid), var(--theme-gradient-end));
+}
+
+.theme-badge {
+  color: var(--theme-text-badge);
+  background-color: var(--theme-badge-bg);
+  border-color: var(--theme-badge-border);
+}
+
+/* Custom background animations & gradients for ultra-premium dark theme */
+body {
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at 80% 10%, var(--bg-glow-1), transparent 50%),
+    radial-gradient(circle at 20% 90%, var(--bg-glow-2), transparent 50%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease, background-image 0.5s ease;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgba(6, 182, 212, 0.3);
+  color: #ffffff;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  transition: background-color 0.5s ease;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glow effects */
+.glow-purple {
+  filter: drop-shadow(0 0 15px var(--theme-glow-purple));
+  transition: filter 0.5s ease;
+}
+
+.glow-cyan {
+  filter: drop-shadow(0 0 15px var(--theme-glow-cyan));
+  transition: filter 0.5s ease;
+}
+
+/* Custom glassmorphism cards - Frosted Glass Theme spec */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--theme-gradient-end);
+  box-shadow: 0 10px 40px rgba(6, 182, 212, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Timeline steps */
+.step-item {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+.step-item.active {
+  border-color: var(--theme-gradient-start);
+  background: rgba(139, 92, 246, 0.06);
+}
+
+/* CSS Pulse Animation for primary glow button */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px var(--theme-pulse-start), 0 0 24px var(--theme-pulse-end);
+  }
+  50% {
+    box-shadow: 0 0 22px var(--theme-pulse-start), 0 0 35px var(--theme-pulse-end);
+  }
+}
+
+.neon-btn-pulse {
+  animation: neonPulse 3s infinite ease-in-out;
+}

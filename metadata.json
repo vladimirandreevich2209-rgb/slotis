@@ -1,0 +1,6 @@
+{
+  "name": "Slotis",
+  "description": "ИИ-администратор для бьюти-мастеров, который сам закрывает пустые окна. Автономная PWA-платформа со встроенным мессенджером.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
